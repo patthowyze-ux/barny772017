@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Barny77 | Home</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b3d0b;
+      color: #fff;
+    }
+
+    header {
+      background: #062b06;
+      padding: 25px;
+      font-size: 40px;
+      font-weight: bold;
+      text-align: center;
+      letter-spacing: 3px;
+      border-bottom: 3px solid #0f5f0f;
+    }
+
+    nav {
+      background: #094d09;
+      padding: 12px;
+      text-align: center;
+      border-bottom: 2px solid #0f5f0f;
+    }
+
+    nav a {
+      color: #fff;
+      margin: 0 20px;
+      text-decoration: none;
+      font-size: 20px;
+    }
+
+    nav a:hover {
+      color: #9cff9c;
+    }
+
+    .search-container {
+      text-align: center;
+      margin: 25px 0;
+    }
+
+    .search-container input {
+      width: 60%;
+      padding: 12px;
+      font-size: 18px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .game-card {
+      background: #0f5f0f;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      transition: 0.2s;
+      border: 2px solid #0a450a;
+    }
+
+    .game-card:hover {
+      transform: scale(1.05);
+      background: #127012;
+    }
+
+    .game-card img {
+      width: 100%;
+      border-radius: 6px;
+    }
+
+    .game-card a {
+      color: #caffca;
+      text-decoration: none;
+      font-size: 18px;
+      display: block;
+      margin-top: 10px;
+    }
+  </style>
+
+  <script>
+    function searchGames() {
+      const input = document.getElementById("search").value.toLowerCase();
+      const cards = document.getElementsByClassName("game-card");
+
+      for (let i = 0; i < cards.length; i++) {
+        const text = cards[i].innerText.toLowerCase();
+        cards[i].style.display = text.includes(input) ? "" : "none";
+      }
+    }
+  </script>
+</head>
+
+<body>
+
+<header>BARNY77</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="game.html">Square Dodger</a>
+</nav>
+
+<div class="search-container">
+  <input id="search" type="text" placeholder="Search games..." onkeyup="searchGames()">
+</div>
+
+<div class="grid">
+
+  <!-- Add your game cards here -->
+  <!-- Example card: -->
+  <div class="game-card">
+    <img src="https://via.placeholder.com/180x120">
+    <a href="https://poki.com/en/g/bit-planes" target="_blank">Bit Planes</a>
+  </div>
+
+</div>
+
+</body>
+</html>
