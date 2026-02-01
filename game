@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Square Dodger</title>
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    canvas {
+      background: #222;
+      display: block;
+      margin: 40px auto;
+      border: 3px solid #0f0;
+    }
+
+    a {
+      color: #0f0;
+      text-decoration: none;
+      font-size: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Square Dodger</h1>
+<a href="index.html">Back to Home</a>
+
+<canvas id="gameCanvas" width="500" height="500"></canvas>
+
+<script>
+  const canvas = document.getElementById("gameCanvas");
+  const ctx = canvas.getContext("2d");
+
+  let player = { x: 240, y: 450, size: 20 };
+  let squares = [];
+  let speed = 3;
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft" && player.x > 0) player.x -= 20;
+    if (e.key === "ArrowRight" && player.x < 480) player.x += 20;
+  });
+
+  function spawnSquare() {
+    squares.push({ x: Math.random() * 480, y: -20, size: 20 });
+  }
+
+  function update() {
+    ctx.clearRect(0, 0, 500, 500);
+
+    ctx.fillStyle = "lime";
+    ctx.fillRect(player.x, player.y, player.size, player.size);
+
+    ctx.fillStyle = "red";
+    squares.forEach((sq, i) => {
+      sq.y += speed;
+      ctx.fillRect(sq.x, sq.y, sq.size, sq.size);
+
+      if (
+        sq.x < player.x + player.size &&
+        sq.x + sq.size > player.x &&
+        sq.y < player.y + player.size &&
+        sq.y + sq.size > player.y
+      ) {
+        alert("Game Over!");
+        squares = [];
+        player.x = 240;
+        speed = 3;
+      }
+
+      if (sq.y > 500) squares.splice(i, 1);
+    });
+
+    requestAnimationFrame(update);
+  }
+
+  setInterval(spawnSquare, 700);
+  update();
+</script>
+
+</body>
+</html>
